@@ -1,0 +1,17 @@
+.DS_Store
+*.aux
+*.dvi
+*.fdb_latexmk
+*.fls
+*.idx
+*.log
+*.log
+*.toc
+*.aux
+*.ilg
+*.ind
+main.pdf
+songs/*
+!songs/Die-Gedanken-sind-frei.tex
+
+

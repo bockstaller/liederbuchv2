@@ -1,0 +1,151 @@
+\newcommand*{\breakSmall}{\iflargevar\else\newpage\fi}
+\newcommand*{\breakLarge}{\iflargevar\newpage\else\fi}
+
+\usepackage{tikz}
+
+\usepackage{etoolbox}
+\usepackage{bophook}
+%\usepackage[strict]{changepage}
+%\strictpagecheck
+
+\newcounter{songnr}[chapter]
+\RedeclareSectionCommand[beforeskip=0pt]{chapter}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyhead[RO]{\small{\nouppercase{Inhaltsverzeichnis}}}
+  \fancyhead[LE]{\small{\nouppercase{Inhaltsverzeichnis}}}
+  \fancyfoot[C]{S.~\thepage}
+  \renewcommand{\headrulewidth}{0.4pt}% Line at the header invisible
+  \renewcommand{\footrulewidth}{0.4pt}% Line at the footer visible
+}
+
+\fancypagestyle{inhalts}{%
+  \fancyhf{}%
+  \fancyhead[RO]{\small{\nouppercase{Inhaltsverzeichnis}}}
+  \fancyhead[LE]{\small{\nouppercase{Inhaltsverzeichnis}}}
+  \fancyfoot[C]{S.~\thepage}
+  \renewcommand{\headrulewidth}{0.4pt}% Line at the header invisible
+  \renewcommand{\footrulewidth}{0.4pt}% Line at the footer visible
+
+}
+
+\newcommand{\LiedSetup}{
+  \fancyhf{}
+  \section*{\Titel} \hfill \Capo
+  \protect\refstepcounter{songnr}
+  \addtocontents{toc}{\string\contentsline{section}{\Titel}{Nr.~\thesongnr}{}}
+  \fancyhead[RE,LO]{\nouppercase{\Interpret}}
+  \fancyhead[RO,LE]{\small{\nouppercase{\Titel}}} 
+  \fancyfoot[LO,RE]{\small{\nouppercase{\Referenz}}} 
+  \fancyfoot[LE]{
+    Nr.~\thesongnr
+    \enskip
+    \put(10,0){%
+                \includegraphics[scale=0.025]{images/wegzeichen_naechste.pdf}
+    }
+  }
+
+  \fancyfoot[RO]{
+    \put(-15,0){%
+                \includegraphics[scale=0.025]{images/wegzeichen_naechste.pdf}
+    }
+    \enskip
+    Nr.~\thesongnr
+  }
+  \fancyfoot[C]{S.~\thepage}
+  \begin{description}[font=\normalfont\textbold]
+}
+
+\newcommand*{\LiedEnd}{
+  \end{description}
+  \fancyhead[RE,LO]{\nouppercase{\Interpret}}
+  \fancyhead[RO,LE]{\small{\nouppercase{\Titel}}} 
+  \fancyfoot[LO,RE]{\small{\nouppercase{\Referenz}}} 
+  \fancyfoot[LE]{
+          Nr.~\thesongnr
+  }
+  \fancyfoot[C]{S.~\thepage}
+  \fancyfoot[RO]{
+          Nr.~\thesongnr
+  }
+  \newpage
+}
+
+
+
+% SONG SECTIONS
+
+\usepackage[abspage,user,lastpage]{zref}
+\newcommand*{\textbold}[1]{\textbf{#1}}
+\newcounter{verse}[section]
+\newenvironment{accord}{\Alegreya\selectfont}{\par}
+\ExplSyntaxOn
+    \NewDocumentEnvironment{Interlude} { o }{
+        \par
+        \IfNoValueTF{#1} { \item[Zwischenspiel:] }{ \item[#1] }
+        \begin{guitarMagic}
+        \hfill\newline 
+    }{
+        \end{guitarMagic}
+    }
+
+    \NewDocumentEnvironment{Verse}{}{
+        \refstepcounter{verse}
+        \par
+        \item[\theverse.]
+        \begin{guitarMagic}
+    }{
+        \end{guitarMagic}
+    }
+
+\renewcommand*{\do}[1]{#1. }%
+
+
+\NewDocumentEnvironment{Part}{ o }{
+    \IfNoValueTF{#1}{ \item[Refrain:] }{ \item[#1:] }
+    \par    
+    \begin{guitarMagic}
+}{
+    \end{guitarMagic}
+} 
+
+
+\iflargevar
+    \NewDocumentEnvironment{OptionalPart}{o}{
+        \IfNoValueTF{#1}{ \item[Refrain:] }{ \item[#1:] }        
+        \par
+        \begin{guitarMagic}       
+    }{
+    \end{guitarMagic}
+    } 
+\else
+    \NewDocumentEnvironment{OptionalPart}{ ob }{
+        \IfNoValueTF{#1}{ \item[Refrain] }{ \item[#1] }
+        \par
+        \hfill
+    }{
+       
+    } 
+\fi
+
+    
+\NewDocumentEnvironment{Custom}{ o }{
+    \par
+    \IfNoValueTF{#1} { \item[~] }{ \item[#1] }
+    \begin{guitarMagic}
+    \hfill\newline
+}{
+    \end{guitarMagic}
+} 
+\ExplSyntaxOff
+
+\usepackage{afterpage}
+\def\blankpage{%
+      \clearpage%
+      \thispagestyle{empty}%
+      \addtocounter{page}{-1}%
+      \null%
+      \clearpage}
+
+
+\makeindex

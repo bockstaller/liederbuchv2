@@ -1,0 +1,97 @@
+\documentclass[a5paper,
+                toc=flat,
+              paper=horizontal,
+              11pt,
+              pagesize,
+              typearea,
+              titlepage,
+              DIV=10,
+              twoside
+              ]{scrbook}
+
+%Frame around for printing and cutting
+\usepackage[cam, noinfo, width=15.4truecm,height=21.6truecm, center]{crop}
+%\usepackage{showframe}
+
+%Customheaderspacing
+%\usepackage{titlesec}
+
+%Inputencoding
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[ngerman]{babel}
+\usepackage{enumitem}
+%Font
+%\usepackage{titlesec}
+\usepackage{setspace}
+\usepackage[sfdefault]{AlegreyaSans}
+\usepackage{Alegreya} %% Option 'black' gives heavier bold face 
+
+\usepackage{geometry}
+
+\renewcommand*\familydefault{\sfdefault} %% Only if the base font of the document is to be sans serif
+
+
+%Footers and Headers
+\usepackage{fancyhdr}
+
+%Guitartabs
+\usepackage{guitar}
+\renewcommand\guitarPreAccord{\Alegreya\selectfont\strut}
+
+%Index
+\usepackage{makeidx}
+\usepackage{tikz}
+
+% Useimages or not
+\newif\ifimagevar
+%Bilder an
+\imagevartrue
+%Bilder aus
+%\imagevarfalse
+
+% Kommentarblock
+\newcommand{\mycomment}[1]{}
+
+% 
+\areaset
+    {\dimexpr\the\paperwidth-2cm\relax}% calculate requiered \textwidth
+    {\dimexpr\the\paperheight-2.2cm\relax}% calculate requiered \textheight
+\topmargin=-23mm
+\oddsidemargin=-15mm
+\evensidemargin=-15mm
+\headsep=3mm
+\marginparwidth=5mm
+\headheight=5.5mm
+
+\footskip=8mm
+\voffset=-3mm
+
+
+
+\setcounter{secnumdepth}{0}
+
+\RedeclareSectionCommand[%
+afterskip=-10mm, % negative value = runin
+font=\Large\bfseries 
+]{section}
+
+\RedeclareSectionCommand[%
+afterskip=5mm, % negative value = runin
+font=\Large\bfseries 
+]{chapter}
+
+
+\fancypagestyle{plain}{\fancyhf{}%
+  \renewcommand{\headrulewidth}{0pt}
+}
+\renewcommand{\footrulewidth}{0.4pt}% default is 0pt 
+\renewcommand{\headrulewidth}{0.4pt}% default is 0pt
+
+\newcommand{\whzl}{\raisebox{-1mm}{\hspace{0.3mm}\rule{0.3mm}{4mm}\hspace{0.3mm}\rule{0.1mm}{4mm}\hspace{0.2mm}}:}
+\newcommand{\whzr}{:\raisebox{-1mm}{\hspace{0.2mm}\rule{0.1mm}{4mm}\hspace{0.3mm}\rule{0.3mm}{4mm}}}
+
+\parskip=0mm
+\parsep=0mm
+
+\setlist[description]{topsep=2mm, itemsep=2mm, partopsep=0mm, parsep=0mm, wide, labelwidth=!, labelindent=0mm, itemindent=!, label=\bfseries{\arabic*.}}
